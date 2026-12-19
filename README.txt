@@ -1,0 +1,2 @@
+在 Apple Silicon Mac 上安装 Xcode Command Line Tools 和 Miniforge 后，在本目录运行 bash build-retina.sh。可用 RETINA_CONDA 和 RETINA_PYTHON 指定本机 conda 和 Python。编译结果位于 package/TigerVNC Retina.app。
+本地回归测试依次运行 python3 build_v5_test.py、python3 verify_v5.py、python3 v5_input_tests.py。测试会打开临时窗口，并只连接 127.0.0.1。CPU 对比前运行 tigervnc-deps/bin/ninja -C tigervnc-build decperf，然后 python3 v5_bench.py。电池测试需要先运行 cc -O2 v5_energy.c -o v5_energy。
